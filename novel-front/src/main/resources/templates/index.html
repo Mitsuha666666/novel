@@ -111,7 +111,7 @@
         <div id="bookrank1_ShowBookRank">
             <div class="rightBox ">
                 <div class="title cf">
-                    <h3 class="on">点击榜单</h3>
+                    <h3 class="on">今日热读榜</h3>
                 </div>
                 <div class="rightList">
                     <ul id="clickRankBooks">
@@ -332,15 +332,14 @@
 
         initNewsMarquee();
 
-        //点击榜单数据查询
+        //今日热读榜（Redis 实时 ZSet）
         $.ajax({
             type: "get",
-            url: "/book/listClickRank",
-            data: {},
+            url: "/recommend/rank",
+            data: {period: 'day', size: 10},
             dataType: "json",
             success: function (data) {
                 if (data.code == 200) {
-                    // 首位展开项收到 111px 后高度余量够了，后端10本全部展示（与左卡三行六本≈533px 相差约25px，由等高拉伸吸收）
                     renderRankBooks(data.data, 'clickRankBooks');
                 } else {
                     layer.alert(data.msg);

@@ -51,11 +51,11 @@ spring:
       image:
         enabled: true
         base-url: https://api.siliconflow.cn
-        api-key: sk-uytoztqwpggppdrsfyuvkgztrmgxpktfqshpontczeefzqqi
+        api-key: your_siliconflow_api_key
         options:
           model: Kwai-Kolors/Kolors
           response_format: URL
-      api-key: sk-uytoztqwpggppdrsfyuvkgztrmgxpktfqshpontczeefzqqi
+      api-key: your_siliconflow_api_key
       base-url: https://api.siliconflow.cn
       chat:
         options:

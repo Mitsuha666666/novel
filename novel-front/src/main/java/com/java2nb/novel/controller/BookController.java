@@ -10,6 +10,7 @@ import com.java2nb.novel.service.BookParagraphCommentService;
 import com.java2nb.novel.service.BookService;
 import com.java2nb.novel.service.IpLocationService;
 import com.java2nb.novel.service.LikeService;
+import com.java2nb.novel.service.RecommendService;
 import com.java2nb.novel.service.UserService;
 import com.java2nb.novel.vo.*;
 import io.github.xxyopen.model.page.PageBean;
@@ -45,6 +46,8 @@ public class BookController extends BaseController {
     private final BookParagraphCommentService bookParagraphCommentService;
 
     private final UserService userService;
+
+    private final RecommendService recommendService;
 
     /**
      * 查询首页小说设置列表数据
@@ -119,6 +122,7 @@ public class BookController extends BaseController {
     @PostMapping("addVisitCount")
     public RestResult<Void> addVisitCount(Long bookId) {
         bookService.addVisitCount(bookId, 1);
+        recommendService.recordClick(bookId);
         return RestResult.ok();
     }
 
